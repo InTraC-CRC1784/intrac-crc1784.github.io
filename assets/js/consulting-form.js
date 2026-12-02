@@ -132,27 +132,53 @@
     return input ? input.value : '';
   }
 
-  function showSuccess(result) {
-    form.querySelectorAll('fieldset, .field, .form-actions, .cf-turnstile').forEach(function (node) {
+  var formBlocks = 'fieldset, .field, .form-actions, .cf-turnstile';
+
+  // Replace the form with a confirmation box so the request cannot be sent twice.
+  function showDone(type, title, message) {
+    form.querySelectorAll(formBlocks).forEach(function (node) {
       node.hidden = true;
     });
-    statusBox.className = 'form-status form-status--success';
+    statusBox.className = 'form-status form-status--' + type + ' form-status--done';
     statusBox.textContent = '';
 
     var heading = document.createElement('p');
     heading.className = 'form-status__title';
-    heading.textContent = 'Your request has been created.';
+    heading.textContent = title;
     statusBox.appendChild(heading);
 
     var text = document.createElement('p');
-    if (result.issue_number) {
-      text.textContent = 'Your reference number is #' + result.issue_number +
-        '. We will get back to you by email.';
-    } else {
-      text.textContent = 'We have received your request and will get back to you by email.';
-    }
+    text.textContent = message;
     statusBox.appendChild(text);
+
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'btn btn--secondary form-status__again';
+    again.textContent = 'Submit another request';
+    again.addEventListener('click', resetForm);
+    statusBox.appendChild(again);
+
+    statusBox.setAttribute('tabindex', '-1');
     statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    statusBox.focus({ preventScroll: true });
+  }
+
+  function resetForm() {
+    form.reset();
+    clearErrors();
+    updateCounter();
+    resetTurnstile();
+    setStatus('', '');
+    form.querySelectorAll(formBlocks).forEach(function (node) {
+      node.hidden = false;
+    });
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showSuccess(result) {
+    showDone('success', 'Your request has been sent.', result.issue_number
+      ? 'Your reference number is #' + result.issue_number + '. We will get back to you by email.'
+      : 'We have received your request and will get back to you by email.');
   }
 
   question.addEventListener('input', updateCounter);
@@ -170,7 +196,8 @@
     }
 
     if (!endpoint) {
-      setStatus('info', 'Preview mode: the request is valid, but it was not sent because no ticket backend is configured.');
+      showDone('info', 'Preview mode: request not sent',
+        'Your entries are valid, but the form is not connected to the ticket system yet, so nothing was sent.');
       return;
     }
 
