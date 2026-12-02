@@ -238,6 +238,11 @@
   font-weight: 400;
 }
 
+// Several form blocks set `display`, which would override the hidden attribute.
+.consulting-form [hidden] {
+  display: none !important;
+}
+
 .form-status {
   margin-top: var(--space-lg);
   border-radius: var(--border-radius);
@@ -268,6 +273,19 @@
   &--success {
     border-left-color: #3f8f6b;
     background: rgba(63, 143, 107, 0.08);
+  }
+
+  &--done {
+    padding: var(--space-xl) var(--space-lg);
+    font-size: var(--font-size-base);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__again {
+    margin-top: var(--space-md);
   }
 
   &__title {
