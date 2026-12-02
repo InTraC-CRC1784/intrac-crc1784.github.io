@@ -1,0 +1,5 @@
+# Local preview only. Does not affect the GitHub Pages build.
+# Usage: bundle exec jekyll serve --config _config.yml,_config_dev.yml
+
+consulting_worker_url: "http://localhost:8787/consulting"
+turnstile_site_key: "1x00000000000000000000AA"
