@@ -42,5 +42,5 @@ defaults:
 contact_email: ""
 
 # Consulting request form. Leave empty to keep the form in preview mode.
-consulting_worker_url: ""
+consulting_worker_url: "https://intrac-consulting.christian-goelz.workers.dev/consulting"
 turnstile_site_key: "0x4AAAAAAGKQ0NPerl-VY4Dj"
