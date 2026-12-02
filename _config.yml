@@ -29,9 +29,18 @@ exclude:
   - CONTRIBUTING.md
   - node_modules
   - vendor
+  - worker
+  - notes
 
 defaults:
   - scope:
       path: ""
     values:
       layout: page
+
+# Contact address used in the privacy notice (Datenschutzhinweis). Must be set before going live.
+contact_email: ""
+
+# Consulting request form. Leave empty to keep the form in preview mode.
+consulting_worker_url: ""
+turnstile_site_key: "0x4AAAAAAGKQ0NPerl-VY4Dj"

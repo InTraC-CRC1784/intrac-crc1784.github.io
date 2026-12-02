@@ -9,6 +9,8 @@ nav_order: 6
 
 <p style="font-size: 1.15em;">We provide consulting, mentoring, and full bioinformatic analysis to enable researchers across all InTraC projects to analyse, interpret, and integrate their data.</p>
 
+<p><a href="{{ '/consulting/' | relative_url }}" class="btn btn--primary">Request consulting</a></p>
+
 &nbsp;
 
 ---
@@ -49,4 +51,4 @@ nav_order: 6
 
 &nbsp;
 
-[Get in touch](mailto:tbd)
+[Request consulting]({{ '/consulting/' | relative_url }})

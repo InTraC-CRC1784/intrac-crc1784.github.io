@@ -1,0 +1,293 @@
+// ─────────────────────────────────────────────────────────────
+// Consulting request form (/consulting/) — page-scoped styles.
+// Uses the shared design tokens from _variables.scss.
+// ─────────────────────────────────────────────────────────────
+
+.consulting-intro {
+  max-width: 760px;
+  margin: 0 0 var(--space-xl);
+  color: var(--text-mid);
+
+  p {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+}
+
+.consulting-steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+
+  li {
+    counter-increment: step;
+    display: flex;
+    gap: var(--space-sm);
+    align-items: baseline;
+    font-size: var(--font-size-sm);
+    color: var(--text-mid);
+
+    &::before {
+      content: counter(step);
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--purple-dim);
+      color: var(--purple);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+.consulting-form {
+  max-width: 760px;
+}
+
+.form-section {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-lg);
+  margin: 0 0 var(--space-lg);
+
+  legend {
+    padding: 0 var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+}
+
+.form-grid {
+  display: grid;
+  gap: var(--space-lg);
+
+  &--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  min-width: 0;
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  label,
+  .field__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-accent);
+    border-radius: var(--border-radius);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px var(--purple-dim);
+    }
+
+    &.is-invalid {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px var(--rose-dim);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235c5b73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 34px;
+  }
+}
+
+.field__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.field__help {
+  margin: 6px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-dim);
+}
+
+.field__counter {
+  flex-shrink: 0;
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+
+  &.is-over {
+    color: var(--rose);
+    font-weight: 600;
+  }
+}
+
+.field__error {
+  margin: 6px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--rose);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-sm) var(--space-md);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  color: var(--text-mid);
+  cursor: pointer;
+  line-height: var(--line-height-normal);
+
+  input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--purple);
+    cursor: pointer;
+
+    &.is-invalid {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.field--consent {
+  margin-bottom: var(--space-lg);
+
+  .checkbox {
+    color: var(--text-mid);
+  }
+}
+
+.form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+
+  &__note {
+    font-size: var(--font-size-sm);
+    color: var(--text-dim);
+  }
+}
+
+.req {
+  color: var(--rose);
+}
+
+.optional {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.form-status {
+  margin-top: var(--space-lg);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+
+  &:empty {
+    display: none;
+  }
+
+  &--info,
+  &--error,
+  &--success {
+    padding: var(--space-md) var(--space-lg);
+    border-left: 3px solid var(--border-accent);
+    background: var(--bg-card);
+  }
+
+  &--info {
+    border-left-color: var(--purple);
+  }
+
+  &--error {
+    border-left-color: var(--rose);
+    background: var(--rose-dim);
+  }
+
+  &--success {
+    border-left-color: #3f8f6b;
+    background: rgba(63, 143, 107, 0.08);
+  }
+
+  &__title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  a {
+    color: var(--purple);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid--two {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    padding: var(--space-md);
+  }
+}

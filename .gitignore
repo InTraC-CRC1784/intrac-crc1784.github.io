@@ -6,3 +6,9 @@ vendor/
 .bundle/
 .DS_Store
 intrac-preview.html
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+*.pem
+*.key
+notes/

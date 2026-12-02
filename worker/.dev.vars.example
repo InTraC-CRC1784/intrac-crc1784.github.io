@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+DRY_RUN=true
+ALLOWED_ORIGINS=http://localhost:4000,http://127.0.0.1:4000
+
+# For a full end-to-end test that creates a real GitHub issue:
+#   DRY_RUN=false
+#   TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+#   GITHUB_APP_ID=...
+#   GITHUB_INSTALLATION_ID=...
+#   GITHUB_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+# The Turnstile test secret belongs to the test site key in _config_dev.yml.

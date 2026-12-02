@@ -1,0 +1,25 @@
+name = "intrac-consulting"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Secrets (set with `wrangler secret put <NAME>`):
+#   GITHUB_APP_ID
+#   GITHUB_PRIVATE_KEY        PKCS#8 PEM, newlines escaped as \n
+#   GITHUB_INSTALLATION_ID
+#   TURNSTILE_SECRET
+# Optional:
+#   TURNSTILE_HOSTNAME        e.g. intrac-crc1784.github.io
+
+[vars]
+TARGET_OWNER = "InTraC-CRC1784"
+TARGET_REPO = "consulting-requests"
+ALLOWED_ORIGINS = "https://intrac-crc1784.github.io"
+SITE_URL = "https://intrac-crc1784.github.io/consulting/"
+ISSUE_LABELS = "consulting"
+DRY_RUN = "false"
+
+# Optional rate limiting across isolates. Create with:
+#   wrangler kv namespace create RATE_LIMIT
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "<namespace-id>"
